@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CP7 - Cloud Neon</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial, Helvetica, sans-serif;
+}
+
+body{
+background:#0a0a0f;
+color:white;
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+overflow:hidden;
+position:relative;
+}
+
+/* Neon Glow Background */
+body::before{
+content:"";
+position:absolute;
+width:500px;
+height:500px;
+background: radial-gradient(circle,#00f7ff55,transparent);
+animation: glowMove 6s infinite alternate;
+pointer-events: none; /* CORREÇÃO IMPORTANTE */
+}
+
+@keyframes glowMove{
+0%{transform:translate(-100px,-100px);}
+100%{transform:translate(100px,100px);}
+}
+
+.container{
+width:90%;
+max-width:400px;
+background:#111;
+padding:30px;
+border-radius:20px;
+box-shadow:0 0 40px #00f7ff;
+animation:pulse 2s infinite alternate;
+position:relative;
+z-index:2;
+}
+
+@keyframes pulse{
+from{box-shadow:0 0 20px #00f7ff;}
+to{box-shadow:0 0 50px #00f7ff;}
+}
+
+.logo{
+text-align:center;
+font-size:40px;
+font-weight:bold;
+margin-bottom:20px;
+color:#00f7ff;
+text-shadow:0 0 20px #00f7ff;
+}
+
+input{
+width:100%;
+padding:12px;
+margin:10px 0;
+border:none;
+border-radius:10px;
+background:#1a1a25;
+color:white;
+font-size:16px;
+}
+
+button{
+width:100%;
+padding:12px;
+border:none;
+border-radius:10px;
+background:#00f7ff;
+color:black;
+font-weight:bold;
+cursor:pointer;
+transition:0.3s;
+font-size:16px;
+}
+
+button:hover{
+background:#00c3cc;
+}
+
+.hidden{
+display:none;
+}
+
+#gallery img{
+width:100%;
+margin-top:10px;
+border-radius:10px;
+box-shadow:0 0 15px #00f7ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="loginBox">
+<div class="logo">CP7</div>
+
+<input type="email" id="email" placeholder="Seu email">
+<input type="password" id="password" placeholder="Senha">
+
+<button onclick="login()">Entrar</button>
+</div>
+
+<div class="container hidden" id="appBox">
+<div class="logo">CP7 Cloud</div>
+
+<input type="file" accept="image/*" onchange="uploadImage(event)">
+<div id="gallery"></div>
+
+<button onclick="logout()">Sair</button>
+</div>
+
+<script>
+function login(){
+let email = document.getElementById("email").value;
+let password = document.getElementById("password").value;
+
+if(email && password){
+document.getElementById("loginBox").classList.add("hidden");
+document.getElementById("appBox").classList.remove("hidden");
+}
+}
+
+function logout(){
+document.getElementById("loginBox").classList.remove("hidden");
+document.getElementById("appBox").classList.add("hidden");
+}
+
+function uploadImage(event){
+let reader = new FileReader();
+reader.onload = function(){
+let img = document.createElement("img");
+img.src = reader.result;
+document.getElementById("gallery").appendChild(img);
+}
+reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
